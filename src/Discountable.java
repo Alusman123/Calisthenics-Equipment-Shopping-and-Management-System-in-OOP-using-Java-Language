@@ -15,12 +15,10 @@ class Product implements Discountable, Payable {
         this.price = price;
     }
 
-    @Override
     public double applyDiscount(double amount) {
         return price - amount;
     }
 
-    @Override
     public void pay(double amount) {
         System.out.println("Paid " + amount + " for " + name);
     }

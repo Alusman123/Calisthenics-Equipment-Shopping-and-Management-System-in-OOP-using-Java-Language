@@ -1,13 +1,26 @@
-public class App {
-    public static void main(String[] args) throws Exception {
-        System.out.println("Hello, World!");
+import java.util.*;
 
-        
-          // * Hello good day po student sorry for being a burden as a teacher i really
-        // want all of you to be good if not good knowledgable in programming so i decided
-        // to make this to challange you to be better, im very much sorry for this i hope one day 
-        // you all understand that im doing this to prepare you for the future <3   *//
-   
+public class App {
+    public static void main(String[] args){
+
+
+    }
+    static void showmenu() { 
+        System.out.println("\n=== CALISTHENICS EQUIPMENT SHOP ===");
+        System.out.println("1. View equipment");
+        System.out.println("2. Add to cart");
+        System.out.println("3. View cart");
+        System.out.println("4. Checkout");
+        System.out.println("5. Add new equipment (Admin)");
+        System.out.println("6. Restock equipment (Admin)");
+        System.out.println("0. Exit");
+        System.out.println("Choose: ");
+    }
+
+    static void showEquipment() {
+        System.out.println("=== AVAILABLE EQUIPMENT ===");
+    
   
     }
 }
+
