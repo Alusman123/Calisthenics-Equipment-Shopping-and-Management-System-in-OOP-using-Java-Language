@@ -61,6 +61,23 @@ public abstract class Equipment {
         }
     }
 
-    // Godpa na gois maya naman huhu
+    // Module 3: Method overloading 
+    public void restock(int quantity) {
+        setStock(stock + quantity);
+    }
+
+    public void restock(int quantity, double newPrice) {
+        setStock(stock + quantity);
+        setPrice(newPrice);
+    }
+
+    // Module 07: abstract methods
+    public abstract String getDescription();
+
+    public abstract double calculateShipping();
+
+    public String toString() {
+        return name + " | PHP " + price + " | Stock: " + stock;
+    }
 
 }
