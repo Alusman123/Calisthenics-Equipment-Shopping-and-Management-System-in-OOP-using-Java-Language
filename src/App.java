@@ -1,11 +1,43 @@
 import java.util.*;
 
 public class App {
+
+    static ArrayList<Equipment> inventory = new ArrayList<>();
+    static ArrayList<Equipment> cart = new ArrayList<>();
+    static Scanner sc = new Scanner(System.in);
+
     public static void main(String[] args){
 
+    inventory.add(new PullUpBar("DoorwayPullUpBar", 1200, 10, 120));
+    inventory.add(new ResistanceBand("ResistanceBandSet", 650, 15, "Medium"));
 
+    int choice = -1;
+        while (choice != 0) {
+            showMenu();
+            choice = sc.nextInt(); // lets the User Input their choice
+
+            if (choice == 1) {
+                showEquipment();
+            } else if (choice == 2) {
+                addToCart();
+            } else if (choice == 3) {
+                viewCart();
+            } else if (choice == 4) {
+                checkout();
+            } else if (choice == 5) {
+                addNewEquipment();
+            } else if (choice == 6) {
+                restockEquipment();
+            } else if (choice == 0) {
+                System.out.println("Thank you!");
+            } else {
+                System.out.println("Invalid choice.");
+            }
+        }
+
+        // Methods designing
     }
-    static void showmenu() { 
+    static void showMenu() { 
         System.out.println("\n=== CALISTHENICS EQUIPMENT SHOP ===");
         System.out.println("1. View equipment");
         System.out.println("2. Add to cart");
@@ -19,8 +51,38 @@ public class App {
 
     static void showEquipment() {
         System.out.println("=== AVAILABLE EQUIPMENT ===");
-    
-  
+        for (int i = 0; i < inventory.size(); i++) {
+            Equipment e = inventory.get(i);
+            System.out.println((i + 1) + ". " + e);
+        }
     }
+
+    static void addToCart() {
+        showEquipment();
+        System.out.print("Enter item number: ");
+        int number = sc.nextInt();
+
+        if (number < 1 || number > inventory.size()) {
+            System.out.println("Item not found.");
+            return;
+        }
+
+        Equipment e = inventory.get(number - 1);
+        if (e.getStock() > 0) {
+            cart.add(e);
+            e.setStock(e.getStock() - 1);
+            System.out.println(e.getName() + " added to cart.");
+        } else {
+            System.out.println("Out of stock.");
+        }
+    }
+
+
+// 4 methods to go shet
+
+
+
+
+
 }
 

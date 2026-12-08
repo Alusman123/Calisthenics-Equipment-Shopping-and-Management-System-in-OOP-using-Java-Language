@@ -3,8 +3,8 @@ public class ResistanceBand extends Equipment {
     private String resistanceLevel;
 
     
-    public ResistanceBand(String name, double price, String resistanceLevel) {
-        super(name, price);
+    public ResistanceBand(String name, double price, int stock, String resistanceLevel) {
+        super(name, price, stock);
         this.resistanceLevel = resistanceLevel;
     }
 
