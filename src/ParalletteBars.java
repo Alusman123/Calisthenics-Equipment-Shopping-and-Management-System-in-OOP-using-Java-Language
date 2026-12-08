@@ -7,10 +7,12 @@ public class ParalletteBars extends Equipment {
         this.heightCm = heightCm;
     }
 
+    @Override
     public String getDescription() {
         return "Parallette bars. Height: " + heightCm + " cm.";
     }
 
+    @Override
     public double calculateShipping() {
         return 150;
     }

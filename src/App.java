@@ -46,7 +46,7 @@ public class App {
         System.out.println("5. Add new equipment (Admin)");
         System.out.println("6. Restock equipment (Admin)");
         System.out.println("0. Exit");
-        System.out.println("Choose: ");
+        System.out.print("Choose: ");
     }
 
     static void showEquipment() {
@@ -76,6 +76,8 @@ public class App {
             System.out.println("Out of stock.");
         }
     }
+
+    //
 
 
 
