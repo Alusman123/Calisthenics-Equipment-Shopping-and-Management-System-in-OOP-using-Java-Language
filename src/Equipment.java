@@ -7,6 +7,7 @@ public abstract class Equipment {
     private double price;
     private int stock;
 
+    // Module 4: Constructors
     public Equipment() {
         this("No name", 0, 0);
     }
@@ -21,7 +22,7 @@ public abstract class Equipment {
         setStock(stock);
         totalProducts++;    
     }
-   
+    // Module 2: static method
      public static int getTotalProducts() {
         return totalProducts;
     }
@@ -30,6 +31,7 @@ public abstract class Equipment {
         return amount * TAX_RATE;
     }
 
+    // Module 5: getters and setters
     public String getName() {
         return name;
     }
@@ -59,6 +61,7 @@ public abstract class Equipment {
         }
     }
 
+    // Module 3: Method overloading 
     public void restock(int quantity) {
         setStock(stock + quantity);
     }
@@ -68,6 +71,7 @@ public abstract class Equipment {
         setPrice(newPrice);
     }
 
+    // Module 07: abstract methods
     public abstract String getDescription();
 
     public abstract double calculateShipping();
