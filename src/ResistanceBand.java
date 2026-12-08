@@ -18,5 +18,4 @@ public class ResistanceBand extends Equipment {
         return 50; //50 pesos shipping rate for resistance bands
     }
    
-    //try natin bash terminal
 }

@@ -20,7 +20,7 @@ public class App {
                 showEquipment();
             } else if (choice == 2) {
                 addToCart();
-            } else if (choice == 3) {
+            } else /*if (choice == 3) {
                 viewCart();
             } else if (choice == 4) {
                 checkout();
@@ -30,7 +30,7 @@ public class App {
                 restockEquipment();
             } else if (choice == 0) {
                 System.out.println("Thank you!");
-            } else {
+            } else*/ {
                 System.out.println("Invalid choice.");
             }
         }
@@ -51,7 +51,7 @@ public class App {
 
     static void showEquipment() {
         System.out.println("=== AVAILABLE EQUIPMENT ===");
-        for (int i = 0; i < inventory.size(); i++) {
+        for (int i = 0; i < inventory.size(); i++) { 
             Equipment e = inventory.get(i);
             System.out.println((i + 1) + ". " + e);
         }
@@ -68,17 +68,15 @@ public class App {
         }
 
         Equipment e = inventory.get(number - 1);
-        if (e.getStock() > 0) {
+        if (e.getStock() > 0) { // check the stock if not empty
             cart.add(e);
-            e.setStock(e.getStock() - 1);
+            e.setStock(e.getStock() - 1);  // decrease the stock by 1
             System.out.println(e.getName() + " added to cart.");
         } else {
             System.out.println("Out of stock.");
         }
     }
 
-
-// 4 methods to go shet
 
 
 
