@@ -1,7 +1,7 @@
 public abstract class Equipment {
 
     private static int totalProducts = 0;
-    public static final double TAX_RATE = 0.08; // 8% tax rate
+    public static final double TAX_RATE = 0.04; // 4% tax rate
 
     private String name;
     private double price;
