@@ -10,6 +10,7 @@ public class App {
 
     inventory.add(new PullUpBar("DoorwayPullUpBar", 1200, 10, 120));
     inventory.add(new ResistanceBand("ResistanceBandSet", 650, 15, "Medium"));
+    inventory.add(new ParalletteBars("ParalletteBars", 800, 5, 30));
 
     int choice = -1;
         while (choice != 0) {
@@ -37,6 +38,8 @@ public class App {
 
         // Methods designing
     }
+
+    // Customer methods
     static void showMenu() { 
         System.out.println("\n=== CALISTHENICS EQUIPMENT SHOP ===");
         System.out.println("1. View equipment");
@@ -124,6 +127,7 @@ public class App {
         System.out.print("Choose: ");
         int method = sc.nextInt();
 
+        // Module 09: Polymorphism (one Payable variable, different classes)
         Payable payment;
         if (method == 1) {
             payment = new Cash();
@@ -134,7 +138,75 @@ public class App {
         
         // Clear the cart after checkout
         cart.clear();
+        System.out.println("Thank you for your purchase!");
     }
+
+    // Admin methods
+    static void addNewEquipment() {
+        System.out.println("1. Pull-up Bar  2. Parallette Bars  3. Resistance Band");
+        System.out.print("Type: ");
+        int type = sc.nextInt();
+
+        System.out.print("Name: ");
+        String name = sc.nextLine();
+        System.out.print("Price: ");
+        double price = sc.nextDouble();
+        System.out.print("Stock: ");
+        int stock = sc.nextInt();
+
+        if (type == 1) {
+            System.out.print("Max load (kg): ");
+            int load = sc.nextInt();
+            inventory.add(new PullUpBar(name, price, stock, load));
+        } else if (type == 2) {
+            System.out.print("Length (cm): ");
+            int height = sc.nextInt();
+            inventory.add(new ParalletteBars(name, price, stock, height));
+        } else if (type == 3) {
+            System.out.print("Color: ");
+            String color = sc.nextLine();
+            inventory.add(new ResistanceBand(name, price, stock, color));
+        } else {
+            System.out.println("Invalid type.");
+            return;
+        }
+        System.out.println("Equipment added.");
+    }
+
+    static void restockEquipment() {
+        showEquipment();
+        System.out.print("Enter item number: ");
+        int number = sc.nextInt();
+
+        if (number < 1 || number > inventory.size()) {
+            System.out.println("Item not found.");
+            return;
+        }
+
+        Equipment e = inventory.get(number - 1);
+        System.out.print("Quantity to add: ");
+        int quantity = sc.nextInt();
+
+        System.out.print("Change the price too? 1. Yes  2. No: ");
+        int answer = sc.nextInt();
+
+        // Module 3: Method overloading 
+        if (answer == 1) {
+            System.out.print("New price: ");
+            double newPrice = sc.nextDouble();
+            e.restock(quantity, newPrice);
+        } else {
+            e.restock(quantity);
+        }
+        System.out.println("Updated: " + e);
+    }
+
+
+
+
+
+
+
 
 
 

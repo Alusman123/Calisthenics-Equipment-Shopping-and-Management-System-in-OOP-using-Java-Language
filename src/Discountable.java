@@ -1,30 +1,25 @@
 public interface Discountable {
-    double applyDiscount(double amount);
+    double applyDiscount(double percent);
 }
 
 interface Payable {
     void pay(double amount);
 }
 
-class Product implements Discountable, Payable {
-    private String name;
-    private double price;
+// Module 8: implements Payable
+class Cash implements Payable { 
 
-    public Product(String name, double price) {
-        this.name = name;
-        this.price = price;
-    }
-
-    @Override
-    public double applyDiscount(double amount) {
-        return price - amount;
-    }
-
-    @Override
     public void pay(double amount) {
-        System.out.println("Paid " + amount + " for " + name);
+        System.out.printf("Paid PHP %.2f using Cash.%n", amount);
     }
 }
 
+// Module 8: implements Payable
+class GCash implements Payable {
+
+    public void pay(double amount) {
+        System.out.printf("Paid PHP %.2f using GCash.%n", amount);
+    }
+}
 
 
