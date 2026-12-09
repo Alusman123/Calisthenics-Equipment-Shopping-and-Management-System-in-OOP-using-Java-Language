@@ -97,6 +97,47 @@ public class App {
         }
         System.out.println("(10% discount on Discountable items)");
     }
+
+    static void checkout() {
+        if (cart.size() == 0) {
+            System.out.println("Cart is empty.");
+            return;
+        }
+
+        double subTotal = 0;
+        for (Equipment e : cart) {
+            subTotal += getFinalPrice(e);  //
+        }
+        double tax = Equipment.computeTax(subTotal); // use the constructor in Equip
+        double shipping = 0;
+        for (Equipment e : cart) {
+            shipping += e.calculateShipping();
+        }
+        double Total = subTotal + tax + shipping;
+
+        System.out.printf("Subtotal: PHP %.2f%n", subTotal);
+        System.out.printf("Tax: PHP %.2f%n", tax);
+        System.out.printf("Shipping: PHP %.2f%n", shipping);
+        System.out.printf("Grand Total: PHP %.2f%n", Total);
+
+        System.out.println("Pay with: 1. Cash  2. GCash");
+        System.out.print("Choose: ");
+        int method = sc.nextInt();
+
+        Payable payment;
+        if (method == 1) {
+            payment = new Cash();
+        } else {
+            payment = new GCash();
+        }
+        payment.pay(Total);
+        
+        // Clear the cart after checkout
+        cart.clear();
+    }
+
+
+
     
 
     
