@@ -20,7 +20,7 @@ public class App {
                 showEquipment();
             } else if (choice == 2) {
                 addToCart();
-            } else /*if (choice == 3) {
+            } else if (choice == 3) {
                 viewCart();
             } else if (choice == 4) {
                 checkout();
@@ -30,7 +30,7 @@ public class App {
                 restockEquipment();
             } else if (choice == 0) {
                 System.out.println("Thank you!");
-            } else*/ {
+            } else {
                 System.out.println("Invalid choice.");
             }
         }
@@ -77,7 +77,29 @@ public class App {
         }
     }
 
-    //
+    // Returns the price after discount (only Discountable items get 10% off)
+    static double getFinalPrice(Equipment e) {
+        if (e instanceof Discountable) {
+            Discountable d = (Discountable) e;
+            return d.applyDiscount(10);
+        }
+        return e.getPrice();
+    }
+
+    static void viewCart() {
+        System.out.println("\n--- YOUR CART ---");
+        if (cart.size() == 0) {
+            System.out.println("Cart is empty.");
+            return;
+        }
+        for (Equipment e : cart) {
+            System.out.printf("%s - PHP %.2f%n", e.getName(), getFinalPrice(e));
+        }
+        System.out.println("(10% discount on Discountable items)");
+    }
+    
+
+    
 
 
 
