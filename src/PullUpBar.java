@@ -18,7 +18,7 @@ public class PullUpBar extends Equipment implements Discountable {
     }
 
     @Override
-    public double applyDiscount(double amount) {
-        return getPrice() - amount;
+    public double applyDiscount(double percent) {
+        return getPrice() - (getPrice() * percent / 100);
     }
 }

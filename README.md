@@ -1,18 +1,15 @@
-## Getting Started
+# Calisthenics Equipment Shopping and Management System (Java OOP)
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Run `App.java` in VS Code..
 
-## Folder Structure
-
-The workspace contains two folders by default, where:
-
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
-
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
-
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+| Module | Where it is used |
+|---|---|
+| 01 Designing Methods | Methods in Main: showMenu(), addToCart(), checkout(), getFinalPrice() |
+| 02 Static Methods and Fields | Equipment.totalProducts, TAX_RATE, getTotalProducts(), computeTax() |
+| 03 Method Overloading | Equipment.restock(quantity) and restock(quantity, newPrice) |
+| 04 Constructors | Equipment() / Equipment(name, price) / Equipment(name, price, stock) |
+| 05 Encapsulation | Private fields in Equipment + getters and setters with checks |
+| 06 Inheritance | PullUpBar, ParalletteBars, ResistanceBand extend Equipment |
+| 07 Abstract Classes | Equipment (abstract) with getDescription() and calculateShipping() |
+| 08 Interfaces | Discountable, Payable |
+| 09 Polymorphism | Equipment list calling getDescription(); Payable payment = Cash or GCash |

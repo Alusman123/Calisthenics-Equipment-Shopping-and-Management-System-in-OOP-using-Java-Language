@@ -71,7 +71,7 @@ public abstract class Equipment {
         setPrice(newPrice);
     }
 
-    // Module 07: abstract methods
+    // Module 7: abstract methods
     public abstract String getDescription();
 
     public abstract double calculateShipping();

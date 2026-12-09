@@ -1,15 +1,15 @@
 public class ParalletteBars extends Equipment {
 
-    private int heightCm;
+    private int lengthCm;
 
-    public ParalletteBars(String name, double price, int stock, int heightCm) {
+    public ParalletteBars(String name, double price, int stock, int length) {
         super(name, price, stock);
-        this.heightCm = heightCm;
+        this.lengthCm = length;
     }
 
     @Override
     public String getDescription() {
-        return "Parallette bars. Height: " + heightCm + " cm.";
+        return "Parallette bars. Length: " + lengthCm + " cm.";
     }
 
     @Override

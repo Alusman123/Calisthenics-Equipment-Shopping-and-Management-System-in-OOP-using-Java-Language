@@ -9,8 +9,8 @@ public class App {
     public static void main(String[] args){
 
     inventory.add(new PullUpBar("DoorwayPullUpBar", 1200, 10, 120));
-    inventory.add(new ResistanceBand("ResistanceBandSet", 650, 15, "Medium"));
-    inventory.add(new ParalletteBars("ParalletteBars", 800, 5, 30));
+    inventory.add(new ResistanceBand("ResistanceBand", 650, 15, "Red"));
+    inventory.add(new ParalletteBars("ParalletteBars", 800, 5, 25));
 
     int choice = -1;
         while (choice != 0) {
@@ -57,7 +57,11 @@ public class App {
         for (int i = 0; i < inventory.size(); i++) { 
             Equipment e = inventory.get(i);
             System.out.println((i + 1) + ". " + e);
+
+            // Module 9: Polymorphism (each type gives its own description)
+            System.out.println("   " + e.getDescription());
         }
+        System.out.println("Total products: " + Equipment.getTotalProducts());
     }
 
     static void addToCart() {
@@ -84,7 +88,7 @@ public class App {
     static double getFinalPrice(Equipment e) {
         if (e instanceof Discountable) {
             Discountable d = (Discountable) e;
-            return d.applyDiscount(10);
+            return d.applyDiscount(10);  // I assign it here
         }
         return e.getPrice();
     }
@@ -127,7 +131,7 @@ public class App {
         System.out.print("Choose: ");
         int method = sc.nextInt();
 
-        // Module 09: Polymorphism (one Payable variable, different classes)
+        // Module 9: Polymorphism (one Payable variable, different classes)
         Payable payment;
         if (method == 1) {
             payment = new Cash();
@@ -146,6 +150,7 @@ public class App {
         System.out.println("1. Pull-up Bar  2. Parallette Bars  3. Resistance Band");
         System.out.print("Type: ");
         int type = sc.nextInt();
+        sc.nextLine(); // consume the newline
 
         System.out.print("Name: ");
         String name = sc.nextLine();
@@ -173,7 +178,7 @@ public class App {
         System.out.println("Equipment added.");
     }
 
-    static void restockEquipment() {
+      static void restockEquipment() {
         showEquipment();
         System.out.print("Enter item number: ");
         int number = sc.nextInt();
